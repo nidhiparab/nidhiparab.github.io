@@ -1,0 +1,402 @@
+.second-brain-page {
+  min-height: 100vh;
+  background-color: #fff;
+  color: #000;
+  padding: 8rem 0 4rem;
+  text-transform: lowercase;
+}
+
+.second-brain-page button:not(:disabled),
+.second-brain-page a {
+  cursor: none;
+}
+
+.second-brain-page a,
+.second-brain-page a:hover,
+.second-brain-page a:focus,
+.second-brain-page a:visited,
+.second-brain-page a:active {
+  color: #000;
+}
+
+.second-brain-header {
+  margin-bottom: 3rem;
+}
+
+.second-brain-header h1 {
+  font-size: 2.5rem;
+  font-weight: 600;
+  letter-spacing: -1px;
+  margin-bottom: 0.75rem;
+}
+
+.second-brain-header p {
+  color: #858585;
+  font-weight: 400;
+  margin-bottom: 0;
+  max-width: 520px;
+}
+
+.second-brain-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: #000;
+  text-decoration: none;
+  font-size: 0.95rem;
+  margin-bottom: 2rem;
+  transition: text-decoration 0.3s ease;
+}
+
+.second-brain-back:hover {
+  text-decoration: underline;
+}
+
+.second-brain-back .rotatedarrow {
+  font-size: 90%;
+  transform: rotate(-45deg);
+  transition: transform 0.3s ease;
+}
+
+.second-brain-back:hover .rotatedarrow {
+  transform: rotate(0deg);
+}
+
+.second-brain-tabs-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0;
+  border-bottom: 1px solid #000;
+  background-color: #fff;
+}
+
+.second-brain-tabs-nav button {
+  color: #858585;
+  border: none;
+  border-radius: 0;
+  padding: 0.75rem 1.25rem;
+  font: inherit;
+  font-weight: 500;
+  background: transparent;
+  cursor: none;
+}
+
+.second-brain-tabs-nav button:hover {
+  color: #000;
+}
+
+.second-brain-tabs-nav button.active {
+  background-color: transparent;
+  color: #000;
+  font-weight: 600;
+}
+
+.second-brain-tabs-content {
+  margin-top: 2rem;
+}
+
+.second-brain-tab-blurb {
+  color: #858585;
+  font-weight: 400;
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+  max-width: 640px;
+}
+
+.second-brain-entry-card.concept {
+  text-transform: none;
+}
+
+.second-brain-topic-web {
+  text-transform: none;
+  max-width: 42rem;
+}
+
+.second-brain-moc-category {
+  margin: 2.75rem 0 0.25rem;
+  color: #858585;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.second-brain-moc-section:first-child .second-brain-moc-category {
+  margin-top: 0;
+}
+
+.second-brain-moc-item {
+  padding: 1.35rem 0 1.5rem;
+  border-bottom: 1px solid #e6e6e6;
+}
+
+.second-brain-moc-title,
+.second-brain-reach-link,
+.second-brain-note-back {
+  background: none;
+  border: none;
+  padding: 0;
+  color: #000;
+  font: inherit;
+  cursor: none;
+  text-align: left;
+}
+
+.second-brain-moc-title {
+  font-size: 1.65rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.25;
+}
+
+.second-brain-moc-title:hover,
+.second-brain-reach-link:hover,
+.second-brain-note-back:hover {
+  text-decoration: underline;
+}
+
+.second-brain-moc-excerpt {
+  margin: 0.55rem 0 0;
+  color: #3a3a3a;
+  font-weight: 400;
+  font-size: 1.02rem;
+  line-height: 1.65;
+}
+
+.second-brain-note-back {
+  display: inline-block;
+  margin-bottom: 1.5rem;
+  font-size: 0.95rem;
+}
+
+.second-brain-note-category {
+  margin: 0 0 0.75rem;
+  color: #858585;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.second-brain-entry-card.concept {
+  border: none;
+  padding-top: 0;
+}
+
+.second-brain-entry-card.concept h3 {
+  font-size: 2.15rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+
+.second-brain-reach {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem 0.75rem;
+  margin-top: 0.65rem;
+}
+
+.second-brain-linked-notes {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.65rem;
+  margin-top: 2.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid #e6e6e6;
+}
+
+.second-brain-reach-label {
+  color: #858585;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.second-brain-reach-links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.45rem;
+}
+
+.second-brain-reach-link {
+  font-size: 1.05rem;
+  font-weight: 500;
+}
+
+.second-brain-entry-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.second-brain-entry-card {
+  padding: 1.5rem 0;
+  border-bottom: 1px solid #000;
+}
+
+.second-brain-entry-card.concept,
+.second-brain-entry-card.concept:first-child {
+  border: none;
+  padding-top: 0;
+}
+
+.second-brain-entry-title-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.35rem;
+}
+
+.second-brain-entry-card h3 {
+  font-size: 1.5rem;
+  font-weight: 500;
+  margin-bottom: 0;
+  flex: 1;
+}
+
+.second-brain-entry-arrow {
+  display: inline-block;
+  font-size: 1.5rem;
+  transform: rotate(-45deg);
+  transition: transform 0.3s ease;
+  flex-shrink: 0;
+  color: #000;
+}
+
+.second-brain-entry-card:hover .second-brain-entry-arrow {
+  transform: rotate(0deg);
+}
+
+.second-brain-entry-meta {
+  color: #858585;
+  font-size: 0.95rem;
+  font-weight: 400;
+  margin-bottom: 0.75rem;
+}
+
+.second-brain-entry-notes {
+  color: #000;
+  font-weight: 400;
+  line-height: 1.6;
+  margin-bottom: 0.75rem;
+  max-width: 720px;
+}
+
+.second-brain-concept-tip {
+  color: #000;
+  font-weight: 400;
+  line-height: 1.6;
+  margin-bottom: 0.75rem;
+  max-width: 720px;
+  border-left: 2px solid #000;
+  padding-left: 0.75rem;
+}
+
+.second-brain-concept-tip-label {
+  font-weight: 600;
+}
+
+.second-brain-entry-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.second-brain-tag {
+  border: 1px solid #000;
+  color: #000;
+  font-size: 0.75rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 0;
+}
+
+.second-brain-badge {
+  font-size: 0.7rem;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid #000;
+  text-transform: capitalize;
+  margin-left: 0.75rem;
+  font-weight: 500;
+}
+
+.second-brain-badge.finished {
+  background-color: #000;
+  color: #fff;
+}
+
+.second-brain-badge.in-progress {
+  background-color: #fff;
+  color: #000;
+}
+
+.second-brain-platform {
+  text-transform: capitalize;
+  color: #000;
+}
+
+.second-brain-empty {
+  color: #858585;
+  text-align: center;
+  padding: 3rem 1rem;
+  border-top: 1px solid #000;
+  border-bottom: 1px solid #000;
+}
+
+.second-brain-entry-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: #000;
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.second-brain-entry-link:hover {
+  text-decoration: underline;
+}
+
+.second-brain-entry-link .rotatedarrow {
+  font-size: 90%;
+  transform: rotate(-45deg);
+  transition: transform 0.3s ease;
+}
+
+.second-brain-entry-link:hover .rotatedarrow {
+  transform: rotate(0deg);
+}
+
+@media only screen and (max-device-width: 800px) {
+  .second-brain-page {
+    padding-top: 6rem;
+  }
+
+  .second-brain-header h1 {
+    font-size: 2rem;
+  }
+
+  .second-brain-entry-card h3 {
+    font-size: 1.1rem;
+  }
+
+  .second-brain-entry-card.concept h3,
+  .second-brain-moc-title {
+    font-size: 1.45rem;
+  }
+
+  .second-brain-entry-title-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .second-brain-badge {
+    margin-left: 0;
+  }
+}

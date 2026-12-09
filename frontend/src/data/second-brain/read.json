@@ -1,0 +1,23 @@
+[
+  {
+    "id": "read-001",
+    "title": "The Almanack of Naval Ravikant",
+    "author": "Eric Jorgenson",
+    "date": "2026-06-15",
+    "status": "finished",
+    "link": "https://www.navalmanack.com/",
+    "notes": "Specific knowledge, leverage, and building wealth without luck.",
+    "tags": ["wealth", "philosophy"]
+
+  },
+  {
+    "id": "read-002",
+    "title": "Designing Data-Intensive Applications",
+    "author": "Martin Kleppmann",
+    "date": "2026-05-20",
+    "status": "in-progress",
+    "link": "https://dataintensive.net/",
+    "notes": "Working through the storage and indexing chapters.",
+    "tags": ["engineering", "databases"]
+  }
+]

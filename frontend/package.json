@@ -37,7 +37,9 @@
   },
   "scripts": {
     "predeploy": "npm run build",
-    "deploy": "gh-pages -d build",
+    "deploy": "node scripts/copy-spa-fallback.js && gh-pages -d build",
+    "build:second-brain": "node scripts/build-with-second-brain.js",
+    "deploy:second-brain": "npm run build:second-brain && node scripts/copy-spa-fallback.js && gh-pages -d build",
     "start": "react-scripts start",
     "build": "react-scripts build",
     "test": "react-scripts test",

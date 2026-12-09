@@ -1,0 +1,128 @@
+[
+  {
+    "id": "fault-tolerance",
+    "title": "What is fault tolerance",
+    "topic": "systems",
+    "explanation": "A system is fault tolerant when one broken part does not take the service down. Instances get killed, disks fill, a zone disappears. You survive that with more than one copy of the work, and with something that stops sending traffic to the copy that stopped answering. Health checks, retries, and a load balancer are the usual shape. Two instances behind nothing that can tell they are dead are just two things that can fail.",
+    "practice": "Name the failure you are surviving, what is redundant, and how traffic stops landing on the dead part. An Application Load Balancer is one concrete way to do the last step.",
+    "tags": ["reliability", "aws"],
+    "related": ["alb", "idempotency"]
+  },
+  {
+    "id": "alb",
+    "title": "What is an ALB",
+    "topic": "aws",
+    "explanation": "An Application Load Balancer is AWS's layer-7 load balancer. It accepts HTTP and HTTPS, then chooses a target using the host, the path, or a header. Targets live in a target group. A health check runs on a path you choose, and targets that fail it drop out of rotation. That is how an ALB takes part in fault tolerance: traffic goes to the copies that are still able to serve. It is one product. Nginx, a cloud load balancer on another provider, or a service mesh can do the same job. The idea underneath the product is a load balancer.",
+    "practice": "Health-check a path that fails when the app cannot do useful work, not only when the process is listening. Use path or host rules when one balancer fronts more than one service.",
+    "tags": ["aws", "load balancing"],
+    "related": ["load-balancers"]
+  },
+  {
+    "id": "load-balancers",
+    "title": "What is a load balancer",
+    "topic": "systems",
+    "explanation": "A load balancer sits in front of several copies of a service and spreads requests across them. It exists so one machine is not a single point of failure and so no single copy has to take every request. A layer-4 balancer forwards connections. A layer-7 balancer understands HTTP and can route by path or host. Health checks decide who is allowed to receive traffic. An ALB is AWS's layer-7 version of this idea.",
+    "practice": "Spread targets across more than one availability zone when the failure you care about is a zone, not a single instance. The check has to mean \"this copy can serve,\" or the balancer will keep a broken copy in rotation.",
+    "tags": ["reliability", "networking"],
+    "related": ["alb"]
+  },
+  {
+    "id": "agent-skills",
+    "title": "What are skills in AI agents",
+    "topic": "ai",
+    "explanation": "A skill is a bounded capability you give an agent: when to use it, what it is allowed to do, and what it should return when it cannot. The model decides to call it. The skill supplies the procedure, instead of hoping the model invents the right tool call. A skill might search docs, open a pull request, or query a warehouse. Skills are how tool use, memory, and retrieval become something you can name and reuse. An agent that answers from your data often has a retrieval skill beside a skill that runs SQL, with instructions for which question fits which one.",
+    "practice": "Write the skill as a contract. Name the trigger, the inputs, the tool it may call, and the failure it should surface instead of guessing. If the knowledge lives in documents, that contract is a retrieval skill.",
+    "tags": ["agents", "llm"],
+    "related": ["rag"]
+  },
+  {
+    "id": "snowflake",
+    "title": "What is Snowflake",
+    "topic": "data",
+    "explanation": "Snowflake is a cloud data warehouse. Storage and compute are separate, so the cluster that runs a query can scale without resizing the data. You query with SQL. Data lands in tables, often loaded from cloud storage, and virtual warehouses are the compute that runs those queries. You can give a heavy dashboard a larger warehouse and suspend it when it is idle. It is one product that implements the warehouse idea: a store built for analytical questions, kept off the database that takes orders.",
+    "practice": "Size the virtual warehouse for the query, not for how big the table is. Keep the raw load and the modeled tables distinct so a bad transform does not overwrite what arrived.",
+    "tags": ["snowflake", "warehouse"],
+    "related": ["data-warehouse"]
+  },
+  {
+    "id": "github-actions",
+    "title": "How to use GitHub Actions",
+    "topic": "devops",
+    "explanation": "GitHub Actions runs a workflow when something happens in a repository: a push, a pull request, or a run you start by hand. The file lives in .github/workflows. Each job runs on a runner. Steps are shell commands or actions other people published. A first useful workflow installs dependencies and runs tests on every pull request. A later job can build or deploy, and it should need the test job so a failing test never ships. Secrets stay in the repository settings and are read into the workflow as environment variables. They do not belong in the file.",
+    "practice": "Start with one job that runs the test script on pull requests. Add deploy as a second job that needs the tests, and only on the branch you ship from. Pin third-party actions to a major version or a commit so a moved tag does not change the build under you.",
+    "tags": ["ci", "github"],
+    "related": []
+  },
+  {
+    "id": "data-warehouse",
+    "title": "What is a data warehouse",
+    "topic": "data",
+    "explanation": "A data warehouse is a store built for questions, not for the order that just happened. The database behind a product is shaped around users, payments, and inventory, and it has to stay correct while people write to it. A warehouse copies that history onto a path meant for scanning and aggregating: revenue by region, retention by cohort, which feature is actually used. The data is modeled into facts and dimensions, often stored in columns so a query can read one field across millions of rows without touching the rest. It is not live. Pipelines extract, reshape, and load on a schedule or as events arrive. That delay is the trade that keeps analytical load off the system taking orders. A data lake is the raw files before that modeling. A warehouse is the version you can ask a question of.",
+    "practice": "Use the warehouse for questions that look across time and across systems. Use the operational database for a read that has to match the write that just committed. When a dashboard disagrees with the product, check how late the pipeline is before you change the query.",
+    "tags": ["warehouse", "analytics", "bigquery"],
+    "related": ["snowflake"]
+  },
+  {
+    "id": "database-index",
+    "title": "What is a database index",
+    "topic": "databases",
+    "explanation": "An index is a second data structure, usually a B-tree, that the database maintains beside the table. It maps a column value to the rows that contain it, so a filter, join, or sort can jump there instead of reading every row. That speed is paid for on the write. Every insert and update has to update the index too. The planner will also ignore an index when reading the whole table looks cheaper. On two columns, order matters: a composite index can serve a filter on the leftmost column, and it cannot serve a filter that skips that column.",
+    "practice": "Index the column you filter, join, or sort on, and expect writes to get slower. Put the column you always filter on first.",
+    "tags": ["sql", "postgresql", "indexes"],
+    "related": []
+  },
+  {
+    "id": "transaction",
+    "title": "What is a transaction",
+    "topic": "databases",
+    "explanation": "A transaction is a group of writes that succeed or fail together. Atomic means there is no half-finished transfer. Consistent means the constraints still hold when it commits. Isolated means another transaction does not see the work in the middle. Durable means a commit is still there after a crash. The property that fails in real systems is isolation. Two requests can both see one seat left, both sell it, and both commit, unless the isolation level or a lock makes one of them wait.",
+    "practice": "Picture two people buying the last seat. Wrapping each sale in a transaction is not enough. The lock, or a stricter isolation level, is what stops the double sell.",
+    "tags": ["transactions", "sql"],
+    "related": []
+  },
+  {
+    "id": "idempotency",
+    "title": "What is idempotency",
+    "topic": "apis",
+    "explanation": "An idempotent call can run twice and leave the system in the same state it would have been in after one success. GET, PUT, and DELETE behave that way. POST usually does not: a retried payment or order creates a second one. The dangerous case is a timeout. The client retries because it never heard back, even though the first request was already applied. Retries are part of surviving a failed call, which is why this sits next to fault tolerance.",
+    "practice": "On a create endpoint that clients may retry, store an idempotency key with the first result and return that result instead of creating another one.",
+    "tags": ["rest", "distributed systems"],
+    "related": ["fault-tolerance"]
+  },
+  {
+    "id": "cache",
+    "title": "What is a cache",
+    "topic": "systems",
+    "explanation": "A cache keeps a copy of a hot read so the slow source is not hit every time. The design problem is not the first read. It is what happens when the source changes. Cache-aside fills the cache when a lookup misses. Write-through updates the cache and the database together. Write-back acknowledges the write from the cache and flushes later, which is faster and can lose data. A product catalog can be a few minutes stale. An account balance cannot.",
+    "practice": "Decide what you are allowed to serve stale, how an entry expires, and what a miss shows the user. When a popular entry expires, every request can fall through to the database at once.",
+    "tags": ["caching", "system design"],
+    "related": []
+  },
+  {
+    "id": "cap",
+    "title": "What is CAP",
+    "topic": "distributed systems",
+    "explanation": "CAP describes a system that has been split by a network failure. During that partition it cannot be both fully consistent and fully available. It either refuses some requests, or it answers with data that might be stale. While the network is healthy, it can do both. Calling a database \"CP\" or \"AP\" is a statement about the outage, not about Tuesday afternoon.",
+    "practice": "Ticket inventory that must not oversell stays consistent and may error while the network is split. A social feed can show a slightly old timeline and stay up.",
+    "tags": ["distributed systems", "cap"],
+    "related": []
+  },
+  {
+    "id": "jwt",
+    "title": "What is a JWT",
+    "topic": "auth",
+    "explanation": "A JSON Web Token is a signed claim. The server can check who the caller is from the signature alone, without looking up a session. That is why it scales. It is also why logout is hard. Until the token expires, it stays valid after a password change or a removed permission, unless you keep a denylist or issue very short access tokens and rotate a refresh token.",
+    "practice": "Use a server-side session when logout and permission changes have to take effect immediately. Use a short-lived JWT when you would rather not look up a session on every request.",
+    "tags": ["jwt", "security"],
+    "related": []
+  },
+  {
+    "id": "rag",
+    "title": "What is retrieval-augmented generation",
+    "topic": "ai",
+    "explanation": "Retrieval-augmented generation answers from documents you supply at question time. A search step pulls the relevant passages, and those passages go into the prompt so the model is not relying on what it memorized in training. Fine-tuning is a different tool. It changes how the model tends to answer: the format, the tone, the task. It does not reliably add facts that change next week. If the knowledge moves, retrieve it. If the model already has the facts and still answers in the wrong shape, tighten the prompt or fine-tune.",
+    "practice": "Decide what belongs in the index, how you split it, and how you will notice a bad retrieval. A wrong document in the prompt looks like a wrong answer from the model.",
+    "tags": ["llm", "rag"],
+    "related": ["agent-skills"]
+  }
+]

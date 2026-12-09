@@ -1,67 +1,89 @@
-.header{
-    margin-top: 5%;
-    height: 100%;
+.header.container-fluid {
+    --bs-gutter-x: 0px;
+    margin-top: 0;
+    width: 100%;
+    max-width: none;
+    min-height: calc(var(--hero-viewport, 100vh) - var(--banner-dock-height, 15rem));
+    padding: 2.5vh clamp(16px, 1.25vw, 40px) 2vh;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
     overflow: hidden;
-    
-    /* background-color: aqua; */
+    background: #fff;
 }
 
-.header h1{
-    font-size: 450%;
-    letter-spacing: -3px;
+.header h1 {
+    margin: 0;
+    padding-bottom: 0.06em;
+    font-size: clamp(2.75rem, 7vw, 9.5rem);
+    line-height: 0.9;
+    letter-spacing: -0.045em;
     font-weight: 700;
     color: black;
-}
-.header p{
-    font-size: 20px;
-    /* font-weight: 700; */
+    white-space: nowrap;
 }
 
-.name-head{
-    margin-bottom: 5%;
+.header p {
+    margin: 0;
+    font-size: clamp(1rem, 1.35vw, 1.5rem);
+}
+
+.header .row {
+    margin-left: 0;
+    margin-right: 0;
+    width: 100%;
+    flex-shrink: 0;
+}
+
+.header .row > * {
+    padding-left: 0;
+    padding-right: 0;
+    margin-top: 0;
+}
+
+.name-head {
+    margin-bottom: 0;
     animation: fade-head-left 1s;
-    
 }
 
-.head-img{
-    margin-top: 50%;
-    margin-bottom: 50%;
-}
-
-
-.front{
+.front {
     text-align: right;
     animation: fade-right 1s;
 }
 
+@media (max-width: 800px) {
+    .header.container-fluid {
+        padding-top: 1.75rem;
+    }
 
-@media only screen 
-  and (max-device-width: 800px)
- {
-    .header h1{
-        font-size: 50px;
+    .header h1 {
+        letter-spacing: -0.04em;
+    }
+
+    .header p {
+        font-size: 1rem;
     }
 }
 
-@keyframes fade-head-left{
-    0%{
+@keyframes fade-head-left {
+    0% {
         opacity: 0;
         transform: translateY(-330px);
     }
-    100%
-    {
+    100% {
         opacity: 1;
-        transform: translateY(0px) ;
+        transform: translateY(0px);
     }
 }
-@keyframes fade-right{
-    0%{
+
+@keyframes fade-right {
+    0% {
         opacity: 0;
-        transform: translateY(630px) ;
+        transform: translateY(630px);
     }
-    100%
-    {
+    100% {
         opacity: 1;
-        transform: translateY(0px) ;
+        transform: translateY(0px);
     }
 }

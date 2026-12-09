@@ -9,6 +9,14 @@
   cursor: none;
 }
 
+html button:not(:disabled),
+html [type="button"]:not(:disabled),
+html [type="reset"]:not(:disabled),
+html [type="submit"]:not(:disabled),
+html [role="button"] {
+  cursor: none;
+}
+
 .App p{
   letter-spacing: -0.5px;
 }

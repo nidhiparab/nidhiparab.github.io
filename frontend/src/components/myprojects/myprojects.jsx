@@ -24,7 +24,6 @@ function Myprojects() {
       subdescription: "Open Source",
       git:"https://github.com/nidhiparab/colab-alarm",
       web:"https://pypi.org/project/colab-alarm/",
-      //imgUrl:{require("../assets/me.jpeg")}
       imgUrl:colab,
       
     },
@@ -34,7 +33,6 @@ function Myprojects() {
       subdescription: "Personal Project",
       git:"https://github.com/nidhiparab/hvac-cmms",
       // web:"https://chatgpt-nidhi.vercel.app/",
-      //imgUrl:{require("../assets/me.jpeg")}
       imgUrl:ac,
       
     },
@@ -44,7 +42,6 @@ function Myprojects() {
       subdescription: "Personal Project",
       git:"https://github.com/nidhiparab/GitHub-Issue-Finder-CLI",
       // web:"https://chatgpt-nidhi.vercel.app/",
-      //imgUrl:{require("../assets/me.jpeg")}
       imgUrl:rust,
       
     },
@@ -54,7 +51,6 @@ function Myprojects() {
     //   subdescription: "Personal Project",
     //   git:"https://github.com/nidhiparab/chatgpt",
     //   // web:"https://chatgpt-nidhi.vercel.app/",
-    //   //imgUrl:{require("../assets/me.jpeg")}
     //   imgUrl:chatgpt,
       
     // },
@@ -63,7 +59,6 @@ function Myprojects() {
       description: "python, flask, html, css",
       subdescription: "IEEE Bombay Section: Prequalifier",
       git:"https://github.com/nidhiparab/YOGI",
-      //imgUrl:{require("../assets/me.jpeg")}
       imgUrl:yogi,
       
     },
@@ -72,7 +67,6 @@ function Myprojects() {
     //   description: "NGO Management Portal",
     //   subdescription: "Internship",
     //   web:"https://idfbalgurukul.com/",
-    //   //imgUrl:{require("../assets/me.jpeg")}
     //   imgUrl:idf,
       
     // },

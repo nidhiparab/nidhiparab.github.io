@@ -8,11 +8,16 @@ import { faArrowRight } from '@fortawesome/free-solid-svg-icons';
 
 
 
-function Navi() {
+function Navi({ alwaysVisible = false, brandHref = '#about' }) {
   const [activeLink, setActiveLink] = useState('home');
-  const [scrolled, setScrolled] = useState(false);
+  const [scrolled, setScrolled] = useState(alwaysVisible);
 
   useEffect(() => {
+    if (alwaysVisible) {
+      setScrolled(true);
+      return undefined;
+    }
+
     const onScroll = () => {
       const banner = document.querySelector('.banner-scroll-wrapper');
       if (!banner) {
@@ -28,7 +33,7 @@ function Navi() {
     onScroll();
 
     return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+  }, [alwaysVisible]);
 
   const onUpdateActiveLink = (value) => {
     setActiveLink(value);
@@ -38,8 +43,8 @@ function Navi() {
   return (
     <Navbar expand="md" className={scrolled ? "yes" : "scrolled"}>
         <Container>
-          <Navbar.Brand href="#about">
-            <h3  className="name">np.</h3>
+          <Navbar.Brand href={brandHref}>
+            <h3 className="name">np.</h3>
           </Navbar.Brand>
             <Nav className="ms-auto">
               <Col className="nav-button">

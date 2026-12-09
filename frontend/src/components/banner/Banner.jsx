@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef, useCallback } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Container } from 'react-bootstrap';
 import './banner.css';
 
@@ -25,14 +25,12 @@ const BANNER_SCROLL_VH = 200;
 
 function Banner() {
   const wrapperRef = useRef(null);
-  const lastCursorSpawnRef = useRef(0);
   const [isLoaded, setIsLoaded] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
-  const [cursorImage, setCursorImage] = useState(null);
+  const [dockReleased, setDockReleased] = useState(false);
 
   const expandProgress = clamp(scrollProgress / 0.45, 0, 1);
   const splitProgress = clamp((scrollProgress - 0.3) / 0.45, 0, 1);
-  const showCursorEffect = scrollProgress < 0.06 && splitProgress < 0.05;
   const showAllContent = expandProgress >= 0.95;
 
   const visibleBlocks = showAllContent ? CONTENT_BLOCKS : [CONTENT_BLOCKS[0]];
@@ -46,54 +44,25 @@ function Banner() {
       const wrapper = wrapperRef.current;
       if (!wrapper) return;
 
-      const rect = wrapper.getBoundingClientRect();
-      const scrollableDistance = wrapper.offsetHeight - window.innerHeight;
+      const viewH = window.innerHeight;
+      document.documentElement.style.setProperty('--screen-h', `${viewH}px`);
 
-      if (scrollableDistance <= 0) {
-        setScrollProgress(0);
-        return;
-      }
+      const releaseAt = wrapper.offsetTop + wrapper.offsetHeight - viewH;
+      const progress = releaseAt <= 0 ? 1 : clamp(window.scrollY / releaseAt, 0, 1);
+      const released = window.scrollY >= releaseAt - 0.5;
 
-      const scrolled = -rect.top;
-      const progress = clamp(scrolled / scrollableDistance, 0, 1);
       setScrollProgress(progress);
+      setDockReleased((prev) => (prev === released ? prev : released));
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('resize', handleScroll);
     handleScroll();
-    return () => window.removeEventListener('scroll', handleScroll);
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('resize', handleScroll);
+    };
   }, []);
-
-  const handleMouseMove = useCallback(
-    (e) => {
-      if (!showCursorEffect) {
-        setCursorImage(null);
-        return;
-      }
-
-      const now = Date.now();
-      if (now - lastCursorSpawnRef.current < 280) return;
-      lastCursorSpawnRef.current = now;
-
-      const rect = e.currentTarget.getBoundingClientRect();
-      setCursorImage({
-        id: now,
-        x: e.clientX - rect.left,
-        y: e.clientY - rect.top,
-      });
-    },
-    [showCursorEffect]
-  );
-
-  const handleMouseLeave = () => {
-    setCursorImage(null);
-  };
-
-  useEffect(() => {
-    if (!showCursorEffect) {
-      setCursorImage(null);
-    }
-  }, [showCursorEffect]);
 
   const bannerStyle = {
     '--expand-progress': expandProgress,
@@ -107,10 +76,8 @@ function Banner() {
       style={{ height: `${BANNER_SCROLL_VH}vh` }}
     >
       <div
-        className="banner"
+        className={dockReleased ? 'banner banner--released' : 'banner'}
         style={bannerStyle}
-        onMouseMove={handleMouseMove}
-        onMouseLeave={handleMouseLeave}
       >
         <Container className="banner-container">
           <div className="banner-inner">
@@ -141,19 +108,6 @@ function Banner() {
           </div>
           </div>
         </Container>
-
-        {showCursorEffect && cursorImage && (
-          <img
-            key={cursorImage.id}
-            src={my}
-            alt=""
-            className="cursor-follow-image"
-            style={{
-              left: `${cursorImage.x}px`,
-              top: `${cursorImage.y}px`,
-            }}
-          />
-        )}
       </div>
     </div>
   );

@@ -1,0 +1,20 @@
+[
+  {
+    "id": "watch-002",
+    "title": "System Design Course – APIs, Databases, Caching, CDNs, Load Balancing & Production Infra",
+    "platform": "youtube",
+    "date": "2026-12-09",
+    "link": "https://www.youtube.com/watch?v=C842vFY5kRo",
+    "notes": "freeCodeCamp system design course on APIs, databases, caching, CDNs, and load balancing.",
+    "tags": ["system design", "youtube"]
+  },
+  {
+    "id": "watch-003",
+    "title": "Solve 30 Backend Questions with me in 2 hrs | Master Backend Interviews",
+    "platform": "youtube",
+    "date": "2026-12-09",
+    "link": "https://www.youtube.com/watch?v=fuFzVlhtybo",
+    "notes": "The Silicon Guy walks through 30 backend interview questions.",
+    "tags": ["backend", "youtube"]
+  }
+]
